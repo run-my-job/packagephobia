@@ -1,13 +1,6 @@
 name: Tests
 
-on:
-  push:
-    branches:
-      - main
-    tags:
-      - '!*'
-  pull_request:
-  workflow_dispatch:
+on: push
 
 env:
   FORCE_COLOR: 2
@@ -21,7 +14,7 @@ jobs:
       matrix:
         os: [ubuntu-latest]
         node: [22]
-    runs-on: ${{ matrix.os }}
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
